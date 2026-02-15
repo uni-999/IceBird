@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b7drnojaeqslw"]
+
+[ext_resource type="Shader" uid="uid://dw34fthsolpbg" path="res://crt.gdshader" id="1_1bnoa"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_vr403"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ucvjy"]
+resource_local_to_scene = true
+shader = ExtResource("1_1bnoa")
+shader_parameter/tex = SubResource("ViewportTexture_vr403")
+shader_parameter/mask_type = 1
+shader_parameter/curve = 0.0
+shader_parameter/color_offset = 0.0
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.75
+
+[node name="Node2D" type="Node2D" unique_id=1918556482]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=358601517]
+material = SubResource("ShaderMaterial_ucvjy")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1807761077]

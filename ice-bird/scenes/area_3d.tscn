@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://de1bxpcbqfoqa"]
+
+[ext_resource type="Script" uid="uid://df8t2ayrdc1un" path="res://scripts/apple.gd" id="1_t1ekm"]
+[ext_resource type="Texture2D" uid="uid://ch4vaynau0ril" path="res://assets/items.png" id="2_rj7n6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t1ekm"]
+
+[node name="Area3D" type="Area3D" unique_id=2012705631]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_t1ekm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1166797192]
+shape = SubResource("BoxShape3D_t1ekm")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=121159561]
+pixel_size = 0.07
+billboard = 1
+texture_filter = 2
+texture = ExtResource("2_rj7n6")
+vframes = 2
+region_enabled = true
+region_rect = Rect2(4, 3, 9, 27)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

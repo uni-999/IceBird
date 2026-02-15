@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://c3i0k7p4k28fa"]
+
+[ext_resource type="Script" uid="uid://bxfjbkutjmwsh" path="res://scripts/win_screen.gd" id="1_6s1kg"]
+[ext_resource type="Shader" uid="uid://cky0oykucs7dj" path="res://resources/shaders/crt2d.gdshader" id="1_26557"]
+[ext_resource type="Script" uid="uid://b40f271x0n61p" path="res://resources/shaders/contrex.gd" id="2_luvg0"]
+[ext_resource type="FontFile" uid="uid://c08n8g57do7vs" path="res://fonts/pokemon-dp-pro.ttf" id="3_5hoe6"]
+[ext_resource type="AudioStream" uid="uid://durt5ldo0suc" path="res://audio/goal.ogg" id="5_4kgk1"]
+[ext_resource type="Texture2D" uid="uid://xk8a3m6i2bs1" path="res://assets/items-export.png" id="5_6s1kg"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ufkpf"]
+viewport_path = NodePath("Control/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7t713"]
+resource_local_to_scene = true
+shader = ExtResource("1_26557")
+shader_parameter/tex = SubResource("ViewportTexture_ufkpf")
+shader_parameter/mask_type = 4
+shader_parameter/curve = 0.5
+shader_parameter/color_offset = 0.5
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.5
+
+[node name="WinScreen" type="Node2D" unique_id=717815552]
+script = ExtResource("1_6s1kg")
+
+[node name="Control" type="Control" parent="." unique_id=508858896]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=580808248 node_paths=PackedStringArray("sub_viewport")]
+material = SubResource("ShaderMaterial_7t713")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_luvg0")
+sub_viewport = NodePath("../SubViewport")
+curve_amount = 0.5
+
+[node name="SubViewport" type="SubViewport" parent="Control" unique_id=2120605943]
+transparent_bg = true
+size = Vector2i(1920, 1080)
+size_2d_override_stretch = true
+
+[node name="ColorRect" type="ColorRect" parent="Control/SubViewport" unique_id=1921787201]
+offset_right = 1956.0
+offset_bottom = 1097.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Control/SubViewport" unique_id=1108533300]
+offset_left = 581.0
+offset_top = 341.0
+offset_right = 1350.0
+offset_bottom = 679.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_constants/line_spacing = 10
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("3_5hoe6")
+theme_override_font_sizes/font_size = 300
+text = "YOU WON!"
+metadata/_edit_use_anchors_ = true
+
+[node name="confetti" type="Sprite2D" parent="Control/SubViewport" unique_id=1510034590]
+position = Vector2(1434, 658)
+texture = ExtResource("5_6s1kg")
+region_enabled = true
+region_rect = Rect2(323.87302, 71.426254, 284.73825, 253.81642)
+
+[node name="confetti2" type="Sprite2D" parent="Control/SubViewport" unique_id=321087903]
+position = Vector2(541, 659)
+rotation = -3.1415925
+scale = Vector2(1, -1)
+texture = ExtResource("5_6s1kg")
+region_enabled = true
+region_rect = Rect2(323.87302, 71.426254, 284.73825, 253.81642)
+
+[node name="goback" type="Button" parent="Control/SubViewport" unique_id=415651657]
+offset_left = 881.0
+offset_top = 797.0
+offset_right = 1058.0
+offset_bottom = 919.0
+theme_override_fonts/font = ExtResource("3_5hoe6")
+theme_override_font_sizes/font_size = 50
+text = "GO BACK TO 
+MAIN MENU"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1504919643]
+stream = ExtResource("5_4kgk1")
+volume_db = -10.0
+autoplay = true
+
+[connection signal="pressed" from="Control/SubViewport/goback" to="." method="_on_goback_pressed"]

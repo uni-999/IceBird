@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://bkcx4xskbxil4"]
+
+[ext_resource type="Script" uid="uid://cvxedng7n0s13" path="res://scripts/splash.gd" id="1_4rrho"]
+[ext_resource type="Texture2D" uid="uid://dhefxiqq0mytx" path="res://splash.png" id="1_10vqf"]
+[ext_resource type="Texture2D" uid="uid://2d8hec5lx4w1" path="res://splash_text.png" id="2_10vqf"]
+[ext_resource type="Texture2D" uid="uid://cps5a3hd626y3" path="res://resources/checker.jpg" id="4_5svwm"]
+[ext_resource type="PackedScene" uid="uid://ddstsoxf7f2mf" path="res://scenes/fade_transition.tscn" id="5_31efs"]
+
+[sub_resource type="Animation" id="Animation_10vqf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D3:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1579.4999, 531.5)]
+}
+
+[sub_resource type="Animation" id="Animation_4rrho"]
+resource_name = "fade_out"
+length = 2.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2, 1, 2),
+"transitions": PackedFloat32Array(2, 0.5, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5svwm"]
+resource_name = "moving"
+length = 2.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1755.2501, 537.75), Vector2(198, 533)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5svwm"]
+_data = {
+&"RESET": SubResource("Animation_10vqf"),
+&"fade_out": SubResource("Animation_4rrho"),
+&"moving": SubResource("Animation_5svwm")
+}
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_31efs"]
+
+[sub_resource type="Animation" id="Animation_31efs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1755.2501, 537.75)]
+}
+
+[sub_resource type="Animation" id="Animation_c8158"]
+resource_name = "moving"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1755.2501, 537.75), Vector2(167, 529)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r4d6w"]
+_data = {
+&"RESET": SubResource("Animation_31efs"),
+&"moving": SubResource("Animation_c8158")
+}
+
+[node name="Node2D" type="Node2D" unique_id=268107798]
+script = ExtResource("1_4rrho")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2052067972]
+
+[node name="Logo" type="Node2D" parent="." unique_id=681075164]
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Logo" unique_id=1939048301]
+position = Vector2(1043.58, 478)
+texture = ExtResource("1_10vqf")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Logo" unique_id=1049071026]
+position = Vector2(921.2, 602.00006)
+scale = Vector2(0.73, 0.73)
+texture = ExtResource("2_10vqf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=384619732]
+libraries/ = SubResource("AnimationLibrary_5svwm")
+autoplay = &"fade_out"
+movie_quit_on_finish = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=337975580]
+modulate = Color(0.12005126, 0.12005126, 0.12005126, 1)
+show_behind_parent = true
+texture_filter = 3
+material = SubResource("CanvasItemMaterial_31efs")
+position = Vector2(1755.2501, 537.75)
+scale = Vector2(8.384523, 4.0339284)
+texture = ExtResource("4_5svwm")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1196143731]
+libraries/ = SubResource("AnimationLibrary_r4d6w")
+autoplay = &"moving"
+movie_quit_on_finish = true
+
+[node name="fade_transition" parent="." unique_id=1012599791 instance=ExtResource("5_31efs")]
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

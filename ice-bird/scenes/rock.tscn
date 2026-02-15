@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bt7hbkakddkk7"]
+
+[ext_resource type="Texture2D" uid="uid://b2kpjklle28he" path="res://assets/Sprites.png" id="1_o0qsl"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ucvjy"]
+radius = 0.6037909
+
+[node name="rock" type="StaticBody3D" unique_id=448714309]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1741357427]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.3474021, 0)
+pixel_size = 0.3
+billboard = 1
+texture_filter = 2
+texture = ExtResource("1_o0qsl")
+region_enabled = true
+region_rect = Rect2(50, 26, 12, 6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1048494911]
+transform = Transform3D(2.7, 0, 0, 0, 2.7, 0, 0, 0, 2.7, 0, 0, 0)
+shape = SubResource("SphereShape3D_ucvjy")

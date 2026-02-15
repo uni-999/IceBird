@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bafsa0vr2rv2j"]
+
+[ext_resource type="Shader" uid="uid://cky0oykucs7dj" path="res://resources/shaders/crt2d.gdshader" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://b40f271x0n61p" path="res://resources/shaders/contrex.gd" id="2_0e48y"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_epypp"]
+viewport_path = NodePath("Control/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y32ns"]
+resource_local_to_scene = true
+shader = ExtResource("1_wtcfe")
+shader_parameter/tex = SubResource("ViewportTexture_epypp")
+shader_parameter/mask_type = 0
+shader_parameter/curve = 0.5
+shader_parameter/color_offset = 0.0
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.75
+
+[node name="Node2D" type="Node2D" unique_id=1101419916]
+
+[node name="Control" type="Control" parent="." unique_id=1067964443]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1099305529 node_paths=PackedStringArray("sub_viewport")]
+material = SubResource("ShaderMaterial_y32ns")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_0e48y")
+sub_viewport = NodePath("../SubViewport")
+curve_amount = 0.5
+
+[node name="SubViewport" type="SubViewport" parent="Control" unique_id=504462048]
+transparent_bg = true
+size = Vector2i(1152, 648)

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://gl255obt4tke"]
+
+[ext_resource type="Script" uid="uid://byobu7akn6nv4" path="res://scenes/cp.gd" id="1_yhcud"]
+[ext_resource type="Texture2D" uid="uid://dumw0r7ney5jb" path="res://assets/fin.png" id="2_3hwmu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t1ekm"]
+size = Vector3(33, 11, 9.762939)
+
+[node name="CP" type="Area3D" unique_id=2012705631]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_yhcud")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1166797192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0.14440918)
+shape = SubResource("BoxShape3D_t1ekm")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=121159561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+visible = false
+pixel_size = 0.07
+texture_filter = 2
+texture = ExtResource("2_3hwmu")
+vframes = 2
+region_enabled = true
+region_rect = Rect2(79, 29, 459, 291)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

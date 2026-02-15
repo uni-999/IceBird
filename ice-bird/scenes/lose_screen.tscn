@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://b357fh0u03wa2"]
+
+[ext_resource type="Shader" uid="uid://cky0oykucs7dj" path="res://resources/shaders/crt2d.gdshader" id="1_6mmkj"]
+[ext_resource type="Script" uid="uid://c04j1odbumwyo" path="res://scripts/lose_screen.gd" id="1_v2sw8"]
+[ext_resource type="Script" uid="uid://b40f271x0n61p" path="res://resources/shaders/contrex.gd" id="2_ed4nj"]
+[ext_resource type="FontFile" uid="uid://c08n8g57do7vs" path="res://fonts/pokemon-dp-pro.ttf" id="3_14evm"]
+[ext_resource type="Texture2D" uid="uid://cqngpkrmffvun" path="res://assets/loose.png" id="4_0wxbn"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pmgax"]
+viewport_path = NodePath("Control/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_01jlt"]
+resource_local_to_scene = true
+shader = ExtResource("1_6mmkj")
+shader_parameter/tex = SubResource("ViewportTexture_pmgax")
+shader_parameter/mask_type = 4
+shader_parameter/curve = 0.5
+shader_parameter/color_offset = 0.5
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.5
+
+[node name="LoseScreen" type="Node2D" unique_id=627640672]
+script = ExtResource("1_v2sw8")
+
+[node name="Control" type="Control" parent="." unique_id=1949329586]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=2021613702 node_paths=PackedStringArray("sub_viewport")]
+material = SubResource("ShaderMaterial_01jlt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ed4nj")
+sub_viewport = NodePath("../SubViewport")
+curve_amount = 0.5
+
+[node name="SubViewport" type="SubViewport" parent="Control" unique_id=92188933]
+transparent_bg = true
+size = Vector2i(1920, 1080)
+size_2d_override_stretch = true
+
+[node name="ColorRect" type="ColorRect" parent="Control/SubViewport" unique_id=422042881]
+offset_right = 1956.0
+offset_bottom = 1097.0
+color = Color(0, 0, 0, 1)
+
+[node name="confetti" type="Sprite2D" parent="Control/SubViewport" unique_id=431365669]
+position = Vector2(1158, 576.95557)
+scale = Vector2(1.4794792, 1.9761779)
+texture = ExtResource("4_0wxbn")
+region_rect = Rect2(323.87302, 71.426254, 284.73825, 253.81642)
+
+[node name="Label" type="Label" parent="Control/SubViewport" unique_id=93396255]
+offset_left = 581.0
+offset_top = 341.0
+offset_right = 1350.0
+offset_bottom = 679.0
+theme_override_colors/font_color = Color(0, 0.31866112, 0.5100493, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 10
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("3_14evm")
+theme_override_font_sizes/font_size = 300
+text = "you lost"
+metadata/_edit_use_anchors_ = true
+
+[node name="goback" type="Button" parent="Control/SubViewport" unique_id=2104350531]
+offset_left = 891.0
+offset_top = 831.0
+offset_right = 1068.0
+offset_bottom = 953.0
+theme_override_fonts/font = ExtResource("3_14evm")
+theme_override_font_sizes/font_size = 50
+text = "GO BACK TO 
+MAIN MENU"
+
+[node name="restart" type="Button" parent="Control/SubViewport" unique_id=1142706824]
+offset_left = 891.0
+offset_top = 679.0
+offset_right = 1068.0
+offset_bottom = 801.0
+theme_override_fonts/font = ExtResource("3_14evm")
+theme_override_font_sizes/font_size = 50
+text = "RESTART"
+
+[connection signal="pressed" from="Control/SubViewport/goback" to="." method="_on_goback_pressed"]
+[connection signal="pressed" from="Control/SubViewport/restart" to="." method="_on_restart_pressed"]

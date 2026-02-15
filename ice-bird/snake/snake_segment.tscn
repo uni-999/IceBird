@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c5b4o3nt0elqo"]
+
+[ext_resource type="Texture2D" uid="uid://xhse7aci38o1" path="res://assets/snake.png" id="1_n700c"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_n700c"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_40ikg"]
+radius = 1.250501
+
+[node name="Segment" type="CharacterBody3D" unique_id=12492001]
+collision_layer = 2
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1799920684]
+transform = Transform3D(1.3, 0, 0, 0, 0.7, 0, 0, 0, 1.3, 0, 0, 0)
+pixel_size = 0.05
+billboard = 1
+texture_filter = 2
+texture = ExtResource("1_n700c")
+region_enabled = true
+region_rect = Rect2(103, 50, 18, 58)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1248133201 groups=["snake"]]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
+shape = SubResource("SphereShape3D_n700c")
+
+[node name="grab" type="Area3D" parent="." unique_id=1527950405]
+collision_layer = 4
+collision_mask = 4
+
+[node name="grab" type="CollisionShape3D" parent="grab" unique_id=1554056163]
+shape = SubResource("SphereShape3D_40ikg")

@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://b0rup00h15m5s"]
+
+[ext_resource type="FontFile" uid="uid://c08n8g57do7vs" path="res://fonts/pokemon-dp-pro.ttf" id="2_ekxnf"]
+[ext_resource type="Shader" uid="uid://cky0oykucs7dj" path="res://resources/shaders/crt2d.gdshader" id="2_wu84c"]
+[ext_resource type="Script" uid="uid://b40f271x0n61p" path="res://resources/shaders/contrex.gd" id="3_8ln24"]
+[ext_resource type="PackedScene" uid="uid://ddstsoxf7f2mf" path="res://scenes/fade_transition.tscn" id="3_bqqt6"]
+[ext_resource type="Script" uid="uid://b5wyjlqax26af" path="res://scripts/main_menu.gd" id="3_rtw2f"]
+[ext_resource type="AudioStream" uid="uid://caobxuybrsj21" path="res://audio/menu.ogg" id="6_rtw2f"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_rtw2f"]
+viewport_path = NodePath("Control/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oa1go"]
+resource_local_to_scene = true
+shader = ExtResource("2_wu84c")
+shader_parameter/tex = SubResource("ViewportTexture_rtw2f")
+shader_parameter/mask_type = 4
+shader_parameter/curve = 0.5
+shader_parameter/color_offset = 0.5
+shader_parameter/mask_brightness = 1.0
+shader_parameter/aspect = 0.5
+
+[sub_resource type="LabelSettings" id="LabelSettings_bqqt6"]
+line_spacing = 10.0
+font = ExtResource("2_ekxnf")
+font_size = 300
+font_color = Color(1, 0, 0, 1)
+outline_size = 5
+shadow_size = 10
+shadow_color = Color(1, 1, 1, 1)
+shadow_offset = Vector2(10, 10)
+
+[sub_resource type="Theme" id="Theme_ekxnf"]
+
+[node name="MainMenu" type="Node2D" unique_id=1957998584]
+
+[node name="Control" type="Control" parent="." unique_id=597811305]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1954856704 node_paths=PackedStringArray("sub_viewport")]
+material = SubResource("ShaderMaterial_oa1go")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_8ln24")
+sub_viewport = NodePath("../SubViewport")
+curve_amount = 0.5
+
+[node name="SubViewport" type="SubViewport" parent="Control" unique_id=486764910]
+transparent_bg = true
+size = Vector2i(1920, 1080)
+size_2d_override_stretch = true
+
+[node name="Node2D" type="Node2D" parent="Control/SubViewport" unique_id=375654763]
+script = ExtResource("3_rtw2f")
+
+[node name="Title" type="Label" parent="Control/SubViewport/Node2D" unique_id=625699364]
+texture_filter = 1
+offset_right = 1920.0
+offset_bottom = 500.0
+text = "RACING SNAKES"
+label_settings = SubResource("LabelSettings_bqqt6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Control/SubViewport/Node2D" unique_id=1532004753]
+offset_top = 500.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme = SubResource("Theme_ekxnf")
+
+[node name="MainButtons" type="VBoxContainer" parent="Control/SubViewport/Node2D/CenterContainer" unique_id=1220816297]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="play" type="Button" parent="Control/SubViewport/Node2D/CenterContainer/MainButtons" unique_id=496082683]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "PLAY"
+
+[node name="settings" type="Button" parent="Control/SubViewport/Node2D/CenterContainer/MainButtons" unique_id=1836015362]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "OPTIONS"
+
+[node name="credits" type="Button" parent="Control/SubViewport/Node2D/CenterContainer/MainButtons" unique_id=1398367991]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "CREDITS"
+
+[node name="quit" type="Button" parent="Control/SubViewport/Node2D/CenterContainer/MainButtons" unique_id=2016399678]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "QUIT"
+
+[node name="optionsMenu" type="VBoxContainer" parent="Control/SubViewport/Node2D/CenterContainer" unique_id=531106364]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CheckBox" type="CheckBox" parent="Control/SubViewport/Node2D/CenterContainer/optionsMenu" unique_id=1668920377]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "FULLSCREEN"
+
+[node name="back" type="Button" parent="Control/SubViewport/Node2D/CenterContainer/optionsMenu" unique_id=247173643]
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 75
+text = "BACK"
+
+[node name="mainVolSlider" type="HSlider" parent="Control/SubViewport/Node2D/CenterContainer/optionsMenu" unique_id=694698210]
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+
+[node name="Label" type="Label" parent="Control/SubViewport/Node2D/CenterContainer/optionsMenu/mainVolSlider" unique_id=840244943]
+custom_minimum_size = Vector2(484, 55)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="CreditsMenu" type="VBoxContainer" parent="Control/SubViewport/Node2D/CenterContainer" unique_id=850576107]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Control/SubViewport/Node2D/CenterContainer/CreditsMenu" unique_id=1652073145]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 120
+text = "A Game by IceBird"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="back" type="Button" parent="Control/SubViewport/Node2D/CenterContainer/CreditsMenu" unique_id=1343243898]
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 75
+text = "BACK"
+
+[node name="fade_transition" parent="Control/SubViewport/Node2D" unique_id=1012599791 instance=ExtResource("3_bqqt6")]
+visible = false
+
+[node name="fade_timer" type="Timer" parent="Control/SubViewport/Node2D/fade_transition" unique_id=189345641]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2074605551]
+stream = ExtResource("6_rtw2f")
+volume_db = -20.0
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="Control/SubViewport/Node2D/CenterContainer/MainButtons/play" to="Control/SubViewport/Node2D" method="_on_play_pressed"]
+[connection signal="pressed" from="Control/SubViewport/Node2D/CenterContainer/MainButtons/quit" to="Control/SubViewport/Node2D" method="_on_quit_pressed"]
+[connection signal="timeout" from="Control/SubViewport/Node2D/fade_transition/fade_timer" to="Control/SubViewport/Node2D" method="_on_fade_timer_timeout"]
